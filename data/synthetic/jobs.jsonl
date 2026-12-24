@@ -1,0 +1,60 @@
+{"created_at":"2025-01-01","job_id":"JOB-001","preferred_skills":["Machine Learning"],"required_skills":["SQL","Python"],"title":"Data Analyst"}
+{"created_at":"2025-01-01","job_id":"JOB-002","preferred_skills":[],"required_skills":["FastAPI","PostgreSQL"],"title":"Backend Developer"}
+{"created_at":"2025-03-25","job_id":"JOB-003","preferred_skills":["Python","Machine Learning"],"required_skills":["TensorFlow","SQL","PyTorch"],"title":"ML Engineer"}
+{"created_at":"2025-01-21","job_id":"JOB-004","preferred_skills":[],"required_skills":["React","JavaScript","HTML","CSS"],"title":"Frontend Developer"}
+{"created_at":"2025-03-20","job_id":"JOB-005","preferred_skills":["Machine Learning"],"required_skills":["SQL","TensorFlow","PyTorch","Python"],"title":"ML Engineer"}
+{"created_at":"2025-02-28","job_id":"JOB-006","preferred_skills":[],"required_skills":["Node.js","PostgreSQL"],"title":"Backend Developer"}
+{"created_at":"2025-03-29","job_id":"JOB-007","preferred_skills":[],"required_skills":["PostgreSQL","SQL","Machine Learning","Python"],"title":"Data Analyst"}
+{"created_at":"2025-01-10","job_id":"JOB-008","preferred_skills":["Linux","AWS"],"required_skills":["Python","Git"],"title":"DevOps Engineer"}
+{"created_at":"2025-01-22","job_id":"JOB-009","preferred_skills":["Python","Linux"],"required_skills":["Docker","AWS"],"title":"DevOps Engineer"}
+{"created_at":"2025-04-26","job_id":"JOB-010","preferred_skills":[],"required_skills":["CSS","JavaScript","HTML","React"],"title":"Frontend Developer"}
+{"created_at":"2025-03-14","job_id":"JOB-011","preferred_skills":["Linux","AWS"],"required_skills":["Docker","Git","Python"],"title":"DevOps Engineer"}
+{"created_at":"2025-04-15","job_id":"JOB-012","preferred_skills":["Java"],"required_skills":["SQL","Git","Docker","Python"],"title":"Software Engineer"}
+{"created_at":"2025-03-11","job_id":"JOB-013","preferred_skills":["Git"],"required_skills":["Java","Python","SQL","Docker"],"title":"Software Engineer"}
+{"created_at":"2025-01-24","job_id":"JOB-014","preferred_skills":["Git"],"required_skills":["SQL","Python"],"title":"Software Engineer"}
+{"created_at":"2025-01-11","job_id":"JOB-015","preferred_skills":["Python"],"required_skills":["PostgreSQL","FastAPI","Node.js","Docker"],"title":"Backend Developer"}
+{"created_at":"2025-03-10","job_id":"JOB-016","preferred_skills":[],"required_skills":["SQL","PostgreSQL","Machine Learning","Python"],"title":"Data Analyst"}
+{"created_at":"2025-03-28","job_id":"JOB-017","preferred_skills":["PyTorch"],"required_skills":["Machine Learning","SQL","Python","TensorFlow"],"title":"ML Engineer"}
+{"created_at":"2025-02-28","job_id":"JOB-018","preferred_skills":[],"required_skills":["Machine Learning","PostgreSQL","SQL","Python"],"title":"Data Analyst"}
+{"created_at":"2025-04-14","job_id":"JOB-019","preferred_skills":["React","CSS"],"required_skills":["HTML","JavaScript"],"title":"Frontend Developer"}
+{"created_at":"2025-01-13","job_id":"JOB-020","preferred_skills":[],"required_skills":["Python","Machine Learning","PostgreSQL"],"title":"Data Analyst"}
+{"created_at":"2025-04-05","job_id":"JOB-021","preferred_skills":[],"required_skills":["Git","Docker"],"title":"DevOps Engineer"}
+{"created_at":"2025-04-07","job_id":"JOB-022","preferred_skills":[],"required_skills":["SQL","Java","Git"],"title":"Software Engineer"}
+{"created_at":"2025-04-15","job_id":"JOB-023","preferred_skills":[],"required_skills":["Docker","Git"],"title":"Software Engineer"}
+{"created_at":"2025-04-23","job_id":"JOB-024","preferred_skills":[],"required_skills":["PostgreSQL","Machine Learning","SQL","Python"],"title":"Data Analyst"}
+{"created_at":"2025-03-13","job_id":"JOB-025","preferred_skills":["Python"],"required_skills":["Docker","Node.js","PostgreSQL","FastAPI"],"title":"Backend Developer"}
+{"created_at":"2025-02-14","job_id":"JOB-026","preferred_skills":[],"required_skills":["AWS","Git","Linux","Python"],"title":"DevOps Engineer"}
+{"created_at":"2025-01-20","job_id":"JOB-027","preferred_skills":[],"required_skills":["Machine Learning","PostgreSQL","SQL","Python"],"title":"Data Analyst"}
+{"created_at":"2025-04-19","job_id":"JOB-028","preferred_skills":[],"required_skills":["React","HTML","CSS"],"title":"Frontend Developer"}
+{"created_at":"2025-03-13","job_id":"JOB-029","preferred_skills":["Docker","FastAPI"],"required_skills":["Node.js","PostgreSQL","Python"],"title":"Backend Developer"}
+{"created_at":"2025-02-12","job_id":"JOB-030","preferred_skills":["Docker"],"required_skills":["Git","AWS"],"title":"DevOps Engineer"}
+{"created_at":"2025-03-10","job_id":"JOB-031","preferred_skills":[],"required_skills":["Machine Learning","SQL"],"title":"Data Analyst"}
+{"created_at":"2025-04-22","job_id":"JOB-032","preferred_skills":["PostgreSQL"],"required_skills":["Python","SQL"],"title":"Data Analyst"}
+{"created_at":"2025-04-22","job_id":"JOB-033","preferred_skills":["Python"],"required_skills":["Docker","Java"],"title":"Software Engineer"}
+{"created_at":"2025-04-06","job_id":"JOB-034","preferred_skills":[],"required_skills":["JavaScript","CSS","HTML"],"title":"Frontend Developer"}
+{"created_at":"2025-03-12","job_id":"JOB-035","preferred_skills":["Python"],"required_skills":["SQL","Machine Learning"],"title":"ML Engineer"}
+{"created_at":"2025-02-16","job_id":"JOB-036","preferred_skills":["JavaScript"],"required_skills":["CSS","React","HTML"],"title":"Frontend Developer"}
+{"created_at":"2025-04-28","job_id":"JOB-037","preferred_skills":["Python"],"required_skills":["Git","Docker","Linux"],"title":"DevOps Engineer"}
+{"created_at":"2025-01-03","job_id":"JOB-038","preferred_skills":["Node.js","Docker"],"required_skills":["FastAPI","PostgreSQL","Python"],"title":"Backend Developer"}
+{"created_at":"2025-01-30","job_id":"JOB-039","preferred_skills":[],"required_skills":["CSS","React","JavaScript","HTML"],"title":"Frontend Developer"}
+{"created_at":"2025-04-03","job_id":"JOB-040","preferred_skills":["Python"],"required_skills":["Machine Learning","PyTorch","TensorFlow","SQL"],"title":"ML Engineer"}
+{"created_at":"2025-01-18","job_id":"JOB-041","preferred_skills":[],"required_skills":["Machine Learning","SQL","Python","PostgreSQL"],"title":"Data Analyst"}
+{"created_at":"2025-04-15","job_id":"JOB-042","preferred_skills":[],"required_skills":["Machine Learning","Python","PostgreSQL","SQL"],"title":"Data Analyst"}
+{"created_at":"2025-04-18","job_id":"JOB-043","preferred_skills":[],"required_skills":["Python","SQL"],"title":"Data Analyst"}
+{"created_at":"2025-01-02","job_id":"JOB-044","preferred_skills":[],"required_skills":["Python","PostgreSQL"],"title":"Data Analyst"}
+{"created_at":"2025-01-01","job_id":"JOB-045","preferred_skills":["Docker"],"required_skills":["PostgreSQL","FastAPI","Python","Node.js"],"title":"Backend Developer"}
+{"created_at":"2025-03-06","job_id":"JOB-046","preferred_skills":["Linux"],"required_skills":["Git","Docker","Python","AWS"],"title":"DevOps Engineer"}
+{"created_at":"2025-01-31","job_id":"JOB-047","preferred_skills":[],"required_skills":["Machine Learning","Python","PostgreSQL","SQL"],"title":"Data Analyst"}
+{"created_at":"2025-02-17","job_id":"JOB-048","preferred_skills":["Python"],"required_skills":["Docker","FastAPI","Node.js","PostgreSQL"],"title":"Backend Developer"}
+{"created_at":"2025-02-08","job_id":"JOB-049","preferred_skills":[],"required_skills":["SQL","Machine Learning","TensorFlow"],"title":"ML Engineer"}
+{"created_at":"2025-02-18","job_id":"JOB-050","preferred_skills":["PostgreSQL"],"required_skills":["Python","Machine Learning"],"title":"Data Analyst"}
+{"created_at":"2025-01-11","job_id":"JOB-051","preferred_skills":[],"required_skills":["Docker","Python","Linux"],"title":"DevOps Engineer"}
+{"created_at":"2025-01-30","job_id":"JOB-052","preferred_skills":[],"required_skills":["TensorFlow","Python","SQL"],"title":"ML Engineer"}
+{"created_at":"2025-03-29","job_id":"JOB-053","preferred_skills":[],"required_skills":["Docker","PostgreSQL","Node.js","Python"],"title":"Backend Developer"}
+{"created_at":"2025-03-17","job_id":"JOB-054","preferred_skills":[],"required_skills":["JavaScript","CSS","React","HTML"],"title":"Frontend Developer"}
+{"created_at":"2025-03-14","job_id":"JOB-055","preferred_skills":[],"required_skills":["PostgreSQL","Python","Node.js","Docker"],"title":"Backend Developer"}
+{"created_at":"2025-03-06","job_id":"JOB-056","preferred_skills":[],"required_skills":["SQL","TensorFlow","Machine Learning","Python"],"title":"ML Engineer"}
+{"created_at":"2025-04-18","job_id":"JOB-057","preferred_skills":[],"required_skills":["Python","Machine Learning","SQL"],"title":"Data Analyst"}
+{"created_at":"2025-03-23","job_id":"JOB-058","preferred_skills":[],"required_skills":["Docker","SQL","Java"],"title":"Software Engineer"}
+{"created_at":"2025-01-24","job_id":"JOB-059","preferred_skills":["HTML"],"required_skills":["CSS","JavaScript","React"],"title":"Frontend Developer"}
+{"created_at":"2025-01-11","job_id":"JOB-060","preferred_skills":[],"required_skills":["Machine Learning","Python","SQL","PostgreSQL"],"title":"Data Analyst"}
