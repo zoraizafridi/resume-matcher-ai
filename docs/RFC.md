@@ -33,6 +33,8 @@ The two ranked lists are merged with reciprocal rank fusion and cut to 100. Targ
 
 If a job lists no preferred skills, that component is dropped and the rest is rescaled to 100. A candidate with no recognised skills gets `status: "insufficient_data"` and no score. The weights are a starting policy, not learned values.
 
+**Mandatory-skill cap.** If a candidate is missing 50% or more of a job’s required skills, the final score is `min(score, 40)`, however high the semantic similarity is. For example, with 2 of 4 required skills missing, 35 + 15 + 14 = 64 becomes 40. The response shows the deduction as `mandatory_gap_penalty` (here −24), so the breakdown still adds up. Capped jobs are ordered among themselves by their score before the cap. A job with no required skills is rejected at ingestion.
+
 ## 2. Canonical skill taxonomy
 
 A versioned alias file maps raw text to one ID. Normalise Unicode, lowercase, trim and collapse spaces, then do an exact alias lookup. There is no substring or fuzzy matching, so `java` never matches `javascript`.
@@ -77,7 +79,8 @@ Unknown terms go to a review queue. A separate one-way table handles implication
       "score_breakdown": {
         "required_skills": {"points": 52.5, "max": 70},
         "preferred_skills": {"points": 7.5, "max": 15},
-        "semantic_similarity": {"points": 12.0, "max": 15}
+        "semantic_similarity": {"points": 12.0, "max": 15},
+        "mandatory_gap_penalty": {"points": 0.0, "applied": false, "cap": 40}
       },
       "upskilling_tip": "Learn Docker: it is required for this job and adds 17.5 points from skill coverage."
     }
@@ -85,7 +88,7 @@ Unknown terms go to a review queue. A separate one-way table handles implication
 }
 ```
 
-The breakdown adds up to the score. The tip comes from a template and picks the missing required skill that appears most often in the candidate’s top 100 jobs. If none is missing, it uses a preferred skill, or is `null`. An unknown candidate returns `404`.
+The breakdown adds up to the score. Any points quoted in a tip come from re-scoring the job with that skill added, so they account for the cap and for fallback rescaling. The tip comes from a template and picks the missing required skill that appears most often in the candidate’s top 100 jobs. If none is missing, it uses a preferred skill, or is `null`. An unknown candidate returns `404`.
 
 ## 4. Evaluation, fairness and fallback
 
@@ -100,11 +103,12 @@ Removing these fields does not prove fairness. Test that changing name or city l
 **Fallback.** If the embedding model fails to load, or vector versions do not match, the service stays up:
 
 - Stage 1 uses the skill index only and may return fewer than 100 jobs.
-- Stage 2 drops the semantic component and rescales: `(required + preferred) / 85 × 100`. The example above becomes 70.6.
+- Stage 2 drops the semantic component and rescales: `(required + preferred) / 85 × 100`. The example above becomes 70.6. The mandatory-skill cap still applies after rescaling.
 - The response sets `retrieval_mode: "skills_only"`, `model_version: "skills-only-1.0.0"` and `semantic_similarity: null`.
 - The health check reports `degraded` and raises an alert.
 
 ## Acceptance checks
 
 - Stage 1 under 25 ms and Stage 2 under 125 ms (p95), load-tested with 50,000 candidates and 5,000 jobs.
+- A candidate missing 50% or more of required skills never scores above 40, in both hybrid and fallback modes, even with cosine similarity of 1.
 - Alias, score-sum, counterfactual fairness and fallback tests pass in CI.
