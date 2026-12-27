@@ -1,0 +1,17 @@
+{
+  "exact_case": [
+    "AI",
+    "ML",
+    "TS"
+  ],
+  "list_context": [
+    "Go",
+    "R",
+    "C",
+    "Rust",
+    "Swift",
+    "Spark",
+    "Excel",
+    "Express"
+  ]
+}
