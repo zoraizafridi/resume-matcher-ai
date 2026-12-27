@@ -44,7 +44,7 @@ A versioned alias file maps raw text to one ID. Normalise Unicode, lowercase, tr
 | Vue3, Vue.js | `vue` |
 | sklearn, scikit-learn | `scikit-learn` |
 | Postgres, PostgreSQL | `postgresql` |
-| NodeJS, Node.js | `node.js` |
+| NodeJS, Node.js | `nodejs` |
 | ReactJS, React.js, `react ` | `react` |
 | JS, JavaScript | `javascript` |
 | Python3, PYTHON, `python ` | `python` |
