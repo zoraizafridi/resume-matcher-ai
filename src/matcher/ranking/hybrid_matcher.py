@@ -1,13 +1,19 @@
 ﻿"""Hybrid ranker: skill coverage, TF-IDF similarity and experience."""
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from src.matcher.taxonomy.normalizer import extract_skills
+from src.matcher.taxonomy.normalizer import (
+    LEFT_BOUNDARY,
+    RIGHT_BOUNDARY,
+    extract_skills,
+    load_taxonomy,
+)
 
 CONFIG_PATH = Path(__file__).resolve().parents[3] / "config" / "ranking.json"
 
@@ -45,6 +51,12 @@ class HybridMatcher:
             raise ValueError("A job needs at least one required skill")
         preferred = set(job.preferred_skills) - required
         found = set(extract_skills(resume_text)["canonical_skills"])
+        # Skills unknown to the taxonomy fall back to a literal match.
+        known = set(load_taxonomy().alias_to_skill.values())
+        found |= {
+            skill for skill in (required | preferred) - known
+            if re.search(LEFT_BOUNDARY + re.escape(skill) + RIGHT_BOUNDARY, resume_text, re.I)
+        }
         vectors = self.vectorizer.transform([job.text, resume_text])
 
         parts = {
