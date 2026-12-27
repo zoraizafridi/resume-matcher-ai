@@ -1,0 +1,76 @@
+﻿"""Hybrid ranker: skill coverage, TF-IDF similarity and experience."""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+from src.matcher.taxonomy.normalizer import extract_skills
+
+CONFIG_PATH = Path(__file__).resolve().parents[3] / "config" / "ranking.json"
+
+
+@dataclass(frozen=True)
+class Job:
+    text: str
+    required_skills: list[str]
+    preferred_skills: list[str]
+    min_years: float = 0
+
+
+@dataclass(frozen=True)
+class MatchResult:
+    score: float
+    matched_required: list[str]
+    missing_required: list[str]
+    breakdown: dict[str, float]
+    cap_applied: bool
+
+
+class HybridMatcher:
+    def __init__(self, corpus: list[str], config_path: Path = CONFIG_PATH):
+        """Fit TF-IDF once on development text, never on the test set."""
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        self.weights: dict[str, float] = config["weights"]
+        self.cap: dict[str, float] = config["cap"]
+        if abs(sum(self.weights.values()) - 1) > 1e-9 or min(self.weights.values()) < 0:
+            raise ValueError("Weights must be non-negative and sum to 1")
+        self.vectorizer = TfidfVectorizer(sublinear_tf=True, ngram_range=(1, 2), stop_words="english").fit(corpus)
+
+    def score(self, job: Job, resume_text: str, years: float = 0) -> MatchResult:
+        required = set(job.required_skills)
+        if not required:
+            raise ValueError("A job needs at least one required skill")
+        preferred = set(job.preferred_skills) - required
+        found = set(extract_skills(resume_text)["canonical_skills"])
+        vectors = self.vectorizer.transform([job.text, resume_text])
+
+        parts = {
+            "mandatory": len(required & found) / len(required),
+            "text": float(cosine_similarity(vectors[0], vectors[1])[0, 0]),
+            "experience": min(max(years, 0) / job.min_years, 1.0) if job.min_years else 1.0,
+        }
+        if preferred:
+            parts["preferred"] = len(preferred & found) / len(preferred)
+
+        # Without preferred skills, the other weights are rescaled to 100.
+        total = sum(self.weights[name] for name in parts)
+        breakdown = {
+            name: 100 * self.weights[name] * min(max(value, 0.0), 1.0) / total
+            for name, value in parts.items()
+        }
+        raw = sum(breakdown.values())
+        capped = (
+            parts["mandatory"] < self.cap["min_mandatory_coverage"]
+            and raw > self.cap["max_score"]
+        )
+        score = self.cap["max_score"] if capped else raw
+        return MatchResult(
+            score=round(min(max(score, 0.0), 100.0), 2),
+            matched_required=sorted(required & found),
+            missing_required=sorted(required - found),
+            breakdown={name: round(value, 2) for name, value in breakdown.items()},
+            cap_applied=capped,
+        )
