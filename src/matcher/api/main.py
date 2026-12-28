@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 
 from src.matcher.api.schemas import HealthResponse, MatchRequest, MatchResponse
 from src.matcher.ranking.hybrid_matcher import HybridMatcher, Job
+from src.matcher.safety.guardrails import sanitize
 from src.matcher.taxonomy.normalizer import load_taxonomy
 
 MODEL_VERSION = "hybrid-v1.0"
@@ -66,7 +67,9 @@ def match(body: MatchRequest, request: Request):
         preferred_skills=preferred,
         min_years=body.min_years_exp,
     )
-    result = request.app.state.matcher.score(job, body.candidate_resume, body.candidate_years_exp)
+    result = request.app.state.matcher.score(
+        job, sanitize(body.candidate_resume).text, body.candidate_years_exp
+    )
     return MatchResponse(
         score=result.score,
         matched_required=result.matched_required,
