@@ -4,7 +4,7 @@ Explainable resume-to-job matching: a score, matched and missing skills, and saf
 
 **Decision support only. Never reject a candidate without human review.**
 
-**Demo video:** DEMO_LINK
+**Demo video:** https://drive.google.com/file/d/1O7kV7Hf0I-kLLyM2phX9gaSe74uQNaG0/view?usp=drive_link
 
 ## Quick start
 
