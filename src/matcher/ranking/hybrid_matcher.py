@@ -1,4 +1,4 @@
-﻿"""Hybrid ranker: skill coverage, TF-IDF similarity and experience."""
+"""Hybrid ranker: skill coverage, TF-IDF similarity and experience."""
 
 import json
 import re
@@ -79,6 +79,8 @@ class HybridMatcher:
             and raw > self.cap["max_score"]
         )
         score = self.cap["max_score"] if capped else raw
+        if not found:  # no recognised skill: experience alone earns nothing
+            score, capped, breakdown = 0.0, False, dict.fromkeys(breakdown, 0.0)
         return MatchResult(
             score=round(min(max(score, 0.0), 100.0), 2),
             matched_required=sorted(required & found),
