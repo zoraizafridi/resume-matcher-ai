@@ -1,0 +1,15 @@
+{
+  "candidate_resume": "Skills: Python, FastAPI, SQL, Docker, Git. Built REST API services.",
+  "candidate_years_exp": 2,
+  "job_title": "Junior Python Developer",
+  "required_skills": [
+    "python",
+    "fastapi",
+    "sql",
+    "docker"
+  ],
+  "preferred_skills": [
+    "redis",
+    "git"
+  ]
+}
