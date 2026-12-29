@@ -1,0 +1,15 @@
+{
+  "candidate_resume": "Skills: Excel, Tableau. Prepared sales reports.",
+  "candidate_years_exp": 0,
+  "job_title": "Junior Python Developer",
+  "required_skills": [
+    "python",
+    "fastapi",
+    "sql",
+    "docker"
+  ],
+  "preferred_skills": [
+    "redis",
+    "git"
+  ]
+}
