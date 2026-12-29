@@ -145,7 +145,7 @@ def generate_feedback(
     missing = safe_skills(missing_required)
     if llm is None and os.getenv("LLM_API_KEY"):
         llm = call_llm
-    if llm and missing:
+    if llm and missing and os.getenv("MATCHER_MODE") != "deterministic_only":
         prompt = (
             "Give short career advice for these missing skills: "
             f"{json.dumps(missing)}. Reply with JSON only, with keys summary (string), "

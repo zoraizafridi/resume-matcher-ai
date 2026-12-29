@@ -1,6 +1,7 @@
-﻿"""Hybrid ranker: skill coverage, TF-IDF similarity and experience."""
+"""Hybrid ranker: skill coverage, TF-IDF similarity and experience."""
 
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -33,6 +34,10 @@ class MatchResult:
     missing_required: list[str]
     breakdown: dict[str, float]
     cap_applied: bool
+
+
+def deterministic_only() -> bool:
+    return os.getenv("MATCHER_MODE") == "deterministic_only"
 
 
 class HybridMatcher:
@@ -68,6 +73,8 @@ class HybridMatcher:
             parts["preferred"] = len(preferred & found) / len(preferred)
 
         # Without preferred skills, the other weights are rescaled to 100.
+        if deterministic_only():
+            parts.pop("text")
         total = sum(self.weights[name] for name in parts)
         breakdown = {
             name: 100 * self.weights[name] * min(max(value, 0.0), 1.0) / total
